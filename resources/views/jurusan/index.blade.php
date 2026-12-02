@@ -32,6 +32,10 @@
                 <th>No</th>
                 <th>Kode</th>
                 <th>Nama Jurusan</th>
+                <th>Jenjang</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
+                <!-- <th>Aksi</th> -->
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -41,7 +45,11 @@
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $jurusan->code }}</td>
                 <td>{{ $jurusan->nama }}</td>
-                <td><a href="{{ url('/jurusan/' . $j->id) }}">Detail</a></td>
+                <td>{{ $jurusan->jenjang }}</td>
+                <td>{{ $jurusan->akreditasi }}</td>
+                <td>{{ $jurusan->keterangan }}</td>
+                <!-- <td><a href="{{ url('/jurusan/' . $j->id) }}">Detail</a></td> -->
+                <td> <a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a> </td>
             </tr>
             @empty
             <tr>

@@ -1,12 +1,17 @@
 <?php 
   
 use Illuminate\Support\Facades\Route; 
-
-// KODE TAMBAHAN YANG WAJIB ADA:
-use App\Http\Controllers\ProductController;
-
-use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+
+
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\BukuController;
+use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\ProdukController;
+
+
 
 
   
@@ -91,32 +96,39 @@ Route::fallback(function () {
     return response('Maaf, halaman yang Anda cari tidak tersedia.', 404); 
 }); 
 
-use App\Http\Controllers\ProdukController;
 
 Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
 Route::get('/produk/{id}', [ProdukController::class, 'show'])->name('produk.show');
 Route::resource('produk-resource', ProdukController::class);
+Route::get('/products',[ProductController::class,'index']);
 
-use App\Http\Controllers\MahasiswaController;
+
 
 Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.profil');
 Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])->name('mahasiswa.daftar');
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])->name('mahasiswa.detail');
 
-Route::get('/products',[ProductController::class,'index']);
 
 // Route::get('/jurusan', [JurusanController::class, 'index']);
- Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
-
-Route::get('/jurusan', [JurusanController::class, 'index'])
-    ->name('jurusan.index');
-Route::get('/jurusan/create', [JurusanController::class, 'create'])
-    ->name('jurusan.create');
-Route::post('/jurusan', [JurusanController::class, 'store'])
-    ->name('jurusan.store');
+Route::get('/jurusan', [JurusanController::class, 'index'])->name('jurusan.index');
+Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurusan.create');
+Route::post('/jurusan', [JurusanController::class, 'store'])->name('jurusan.store');
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])->name('jurusan.edit');
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])->name('jurusan.update');
+Route::get('/jurusan/{id}', [JurusanController::class, 'show'])->name('jurusan.show');
 
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah.index');
 Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name('matakuliah.create');
 Route::post('/matakuliah', [MatakuliahController::class, 'store'])->name('matakuliah.store');
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])->name('matakuliah.show');
+
+Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
+Route::get('/buku/create', [BukuController::class, 'create'])->name('buku.create');
+Route::post('/buku', [BukuController::class, 'store'])->name('buku.store');
+Route::get('/buku/{id}', [BukuController::class, 'show'])->name('buku.show');
+
+
+Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
+Route::get('/berita/create', [BeritaController::class, 'create'])->name('berita.create');
+Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');
