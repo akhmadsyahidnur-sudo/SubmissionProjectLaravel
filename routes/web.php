@@ -3,10 +3,9 @@
 use Illuminate\Support\Facades\Route; 
 use App\Http\Controllers\MatakuliahController;
 
-
+use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
-use App\Http\Controllers\BukuController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProdukController;
@@ -123,12 +122,18 @@ Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name(
 Route::post('/matakuliah', [MatakuliahController::class, 'store'])->name('matakuliah.store');
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])->name('matakuliah.show');
 
-Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
-Route::get('/buku/create', [BukuController::class, 'create'])->name('buku.create');
-Route::post('/buku', [BukuController::class, 'store'])->name('buku.store');
-Route::get('/buku/{id}', [BukuController::class, 'show'])->name('buku.show');
 
 
 Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
 Route::get('/berita/create', [BeritaController::class, 'create'])->name('berita.create');
 Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');
+
+
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
